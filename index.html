@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sanjary Home Decor | Luxury Interior Solutions – Mumbai</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+  /* ===== CSS VARIABLES ===== */
+  :root {
+    --cream: #F8F4EE;
+    --warm-white: #FDFAF5;
+    --gold: #C9A84C;
+    --gold-light: #E8CC7A;
+    --gold-dark: #A07830;
+    --charcoal: #1A1614;
+    --brown: #3D2B1F;
+    --mocha: #6B4C3B;
+    --sand: #D4B896;
+    --sand-light: #EDE0CE;
+    --text-muted: #8A7060;
+    --border: rgba(201,168,76,0.25);
+    --shadow: 0 20px 60px rgba(26,22,20,0.12);
+    --shadow-gold: 0 8px 32px rgba(201,168,76,0.2);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ===== SCROLLBAR ===== */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+  /* ===== PAGE SYSTEM ===== */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; animation: fadeInPage 0.5s ease; }
+
+  @keyframes fadeInPage {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(248,244,238,0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.3s ease;
+  }
+  nav.scrolled {
+    background: rgba(248,244,238,0.98);
+    box-shadow: 0 4px 30px rgba(26,22,20,0.08);
+  }
+  .nav-inner {
+    max-width: 1300px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 80px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 12px; cursor: pointer;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; color: white;
+    box-shadow: var(--shadow-gold);
+  }
+  .logo-text { display: flex; flex-direction: column; line-height: 1; }
+  .logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700; color: var(--charcoal);
+    letter-spacing: 0.5px;
+  }
+  .logo-tagline { font-size: 10px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; font-weight: 500; }
+
+  .nav-links { display: flex; align-items: center; gap: 4px; }
+  .nav-links a {
+    font-size: 13px; letter-spacing: 0.8px; text-transform: uppercase;
+    font-weight: 500; color: var(--mocha); cursor: pointer;
+    padding: 8px 14px; border-radius: 6px;
+    transition: all 0.2s; text-decoration: none;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: 4px; left: 14px; right: 14px;
+    height: 1.5px; background: var(--gold);
+    transform: scaleX(0); transition: transform 0.25s;
+  }
+  .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+  .nav-links a:hover, .nav-links a.active { color: var(--charcoal); }
+
+  .nav-cta {
+    background: var(--gold); color: white !important;
+    padding: 10px 22px !important; border-radius: 8px;
+    box-shadow: var(--shadow-gold);
+    transition: all 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--gold-dark) !important; transform: translateY(-1px); }
+  .nav-cta::after { display: none !important; }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 24px; height: 2px; background: var(--charcoal); transition: all 0.3s; border-radius: 2px; }
+
+  /* ===== MOBILE MENU ===== */
+  .mobile-menu {
+    display: none; position: fixed; top: 80px; left: 0; right: 0; z-index: 999;
+    background: var(--warm-white); border-bottom: 1px solid var(--border);
+    padding: 20px 24px 28px; box-shadow: var(--shadow);
+    flex-direction: column; gap: 4px;
+  }
+  .mobile-menu.open { display: flex; animation: slideDown 0.3s ease; }
+  @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+  .mobile-menu a {
+    font-size: 15px; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 500;
+    color: var(--mocha); padding: 14px 0; border-bottom: 1px solid var(--border);
+    cursor: pointer; text-decoration: none; transition: color 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--gold); }
+
+  /* ===== FLOATING BUTTONS ===== */
+  .floating-btns {
+    position: fixed; bottom: 28px; left: 24px; z-index: 998;
+    display: flex; flex-direction: column; gap: 12px; align-items: center;
+  }
+  .float-btn {
+    width: 54px; height: 54px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 22px; cursor: pointer;
+    box-shadow: 0 6px 24px rgba(0,0,0,0.22);
+    transition: transform 0.25s, box-shadow 0.25s;
+    text-decoration: none; position: relative;
+  }
+  .float-btn:hover { transform: scale(1.1) translateY(-2px); box-shadow: 0 12px 36px rgba(0,0,0,0.3); }
+  .float-btn.call { background: linear-gradient(135deg, #2196F3, #1565C0); }
+  .float-btn.whatsapp { background: linear-gradient(135deg, #25D366, #128C7E); }
+  .float-tooltip {
+    position: absolute; left: 66px; white-space: nowrap;
+    background: var(--charcoal); color: white;
+    font-size: 12px; font-weight: 500; padding: 6px 12px;
+    border-radius: 6px; opacity: 0; pointer-events: none;
+    transition: opacity 0.2s; letter-spacing: 0.3px;
+  }
+  .float-btn:hover .float-tooltip { opacity: 1; }
+
+  /* ===== SECTION HELPERS ===== */
+  .section { padding: 100px 40px; }
+  .section-sm { padding: 70px 40px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .container-wide { max-width: 1350px; margin: 0 auto; }
+
+  .tag {
+    display: inline-block; font-size: 11px; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold); font-weight: 600;
+    margin-bottom: 14px; position: relative; padding-left: 24px;
+  }
+  .tag::before {
+    content: ''; position: absolute; left: 0; top: 50%;
+    transform: translateY(-50%); width: 16px; height: 1.5px; background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 600; line-height: 1.15;
+    color: var(--charcoal); margin-bottom: 18px;
+  }
+  .section-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; color: var(--text-muted); line-height: 1.7;
+    max-width: 560px;
+  }
+
+  .divider {
+    width: 60px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), transparent);
+    margin: 24px 0;
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 30px; border-radius: 8px; font-size: 13px;
+    font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.25s; text-decoration: none;
+    border: none; font-family: 'Jost', sans-serif;
+  }
+  .btn-gold {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: white; box-shadow: var(--shadow-gold);
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201,168,76,0.35); }
+  .btn-outline {
+    background: transparent; color: var(--charcoal);
+    border: 1.5px solid var(--charcoal);
+  }
+  .btn-outline:hover { background: var(--charcoal); color: white; }
+  .btn-outline-gold {
+    background: transparent; color: var(--gold);
+    border: 1.5px solid var(--gold);
+  }
+  .btn-outline-gold:hover { background: var(--gold); color: white; }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: var(--warm-white); border-radius: 16px;
+    overflow: hidden; box-shadow: 0 4px 24px rgba(26,22,20,0.07);
+    transition: all 0.35s ease;
+  }
+  .card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .card img {
+    width: 100%; object-fit: cover; display: block;
+  }
+  .card-body { padding: 24px; }
+
+  /* ===== GRID LAYOUTS ===== */
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 32px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--charcoal); color: var(--sand-light);
+    padding: 70px 40px 0;
+  }
+  .footer-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 48px; padding-bottom: 48px; }
+  footer h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; color: var(--gold); margin-bottom: 18px;
+    letter-spacing: 0.5px;
+  }
+  footer p, footer a, footer li {
+    font-size: 14px; color: rgba(212,184,150,0.75); line-height: 1.8;
+    text-decoration: none; transition: color 0.2s; cursor: pointer;
+    list-style: none;
+  }
+  footer a:hover, footer li:hover { color: var(--gold); }
+  .footer-logo-name { font-family: 'Playfair Display', serif; font-size: 26px; color: white; margin-bottom: 12px; }
+  .footer-social { display: flex; gap: 12px; margin-top: 20px; }
+  .footer-social a {
+    width: 38px; height: 38px; border-radius: 8px;
+    background: rgba(201,168,76,0.12); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 15px; transition: all 0.2s;
+    text-decoration: none;
+  }
+  .footer-social a:hover { background: var(--gold); color: white; }
+  .footer-bottom {
+    max-width: 1200px; margin: 0 auto;
+    border-top: 1px solid rgba(201,168,76,0.15);
+    padding: 22px 0; display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 13px; color: var(--text-muted); }
+
+  /* ========================================
+     PAGE 1 – HOME
+  ======================================== */
+  .hero {
+    min-height: 100vh; position: relative;
+    display: flex; align-items: center; overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1800&q=90') center/cover;
+  }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(105deg, rgba(26,22,20,0.72) 0%, rgba(61,43,31,0.45) 55%, rgba(26,22,20,0.1) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2; padding: 0 60px;
+    max-width: 750px; animation: heroReveal 1.1s ease both;
+  }
+  @keyframes heroReveal {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-tag {
+    font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--gold-light); font-weight: 600; margin-bottom: 20px;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .hero-tag::before { content: ''; width: 40px; height: 1.5px; background: var(--gold-light); display: inline-block; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(42px, 6vw, 76px); font-weight: 700;
+    color: white; line-height: 1.1; margin-bottom: 22px;
+  }
+  .hero h1 em { color: var(--gold-light); font-style: italic; }
+  .hero-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; color: rgba(255,255,255,0.8); line-height: 1.65;
+    margin-bottom: 40px; max-width: 520px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* Hero Stats */
+  .hero-stats {
+    position: absolute; bottom: 48px; right: 60px; z-index: 2;
+    display: flex; gap: 0; animation: heroReveal 1.3s 0.3s ease both;
+  }
+  .stat-box {
+    background: rgba(255,255,255,0.08); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 22px 28px; text-align: center;
+  }
+  .stat-box:first-child { border-radius: 12px 0 0 12px; }
+  .stat-box:last-child { border-radius: 0 12px 12px 0; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700; color: var(--gold-light); display: block;
+  }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.65); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; }
+
+  /* Featured Section */
+  .feat-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+  }
+  .feat-item {
+    position: relative; overflow: hidden; cursor: pointer;
+    height: 420px;
+  }
+  .feat-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  .feat-item:hover img { transform: scale(1.08); }
+  .feat-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(26,22,20,0.75) 0%, transparent 50%);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 28px;
+  }
+  .feat-title { font-family: 'Playfair Display', serif; font-size: 22px; color: white; margin-bottom: 6px; }
+  .feat-sub { font-size: 13px; color: var(--gold-light); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* Services Preview */
+  .svc-card {
+    background: var(--warm-white); border-radius: 16px;
+    padding: 36px 28px; border: 1px solid var(--border);
+    transition: all 0.35s; cursor: default;
+    position: relative; overflow: hidden;
+  }
+  .svc-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-light));
+    transform: scaleX(0); transition: transform 0.35s;
+  }
+  .svc-card:hover::before { transform: scaleX(1); }
+  .svc-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+  .svc-icon {
+    width: 58px; height: 58px; border-radius: 14px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; color: white; margin-bottom: 20px;
+    box-shadow: var(--shadow-gold);
+  }
+  .svc-name { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 10px; color: var(--charcoal); }
+  .svc-desc { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+  /* Testimonial strip */
+  .test-strip { background: var(--charcoal); padding: 80px 40px; }
+  .test-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+  .test-quote {
+    font-family: 'Cormorant Garamond', serif; font-size: clamp(22px, 3.5vw, 34px);
+    font-style: italic; color: var(--sand-light); line-height: 1.55; margin-bottom: 28px;
+  }
+  .test-quote::before { content: '\201C'; font-size: 80px; color: var(--gold); line-height: 0; vertical-align: -32px; margin-right: 8px; }
+  .test-author { font-size: 13px; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; }
+
+  /* ========================================
+     PAGE 2 – SERVICES
+  ======================================== */
+  .page-hero {
+    height: 420px; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; overflow: hidden;
+    margin-top: 80px;
+  }
+  .page-hero-bg {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+  }
+  .page-hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(26,22,20,0.65), rgba(26,22,20,0.3));
+  }
+  .page-hero-content { position: relative; z-index: 2; }
+  .page-hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 6vw, 64px); color: white; font-weight: 700;
+  }
+  .page-hero p { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: rgba(255,255,255,0.8); margin-top: 12px; }
+  .breadcrumb { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 14px; font-size: 12px; color: var(--gold-light); letter-spacing: 2px; text-transform: uppercase; }
+  .breadcrumb span { cursor: pointer; } .breadcrumb span:hover { text-decoration: underline; }
+
+  /* Service detail cards */
+  .svc-detail {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0;
+    border-radius: 20px; overflow: hidden; box-shadow: var(--shadow);
+    margin-bottom: 48px;
+  }
+  .svc-detail.reverse .svc-detail-img { order: 2; }
+  .svc-detail.reverse .svc-detail-text { order: 1; }
+  .svc-detail-img img { width: 100%; height: 100%; object-fit: cover; display: block; min-height: 380px; }
+  .svc-detail-text {
+    background: var(--warm-white); padding: 54px 48px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .svc-detail-text h3 { font-family: 'Playfair Display', serif; font-size: 28px; margin-bottom: 14px; }
+  .svc-detail-text p { color: var(--text-muted); line-height: 1.75; margin-bottom: 20px; }
+  .svc-features li {
+    list-style: none; padding: 8px 0; color: var(--mocha); font-size: 14px;
+    display: flex; align-items: center; gap: 10px; border-bottom: 1px dashed var(--border);
+  }
+  .svc-features li i { color: var(--gold); font-size: 12px; }
+
+  /* Process Steps */
+  .process-step {
+    display: flex; gap: 24px; align-items: flex-start; padding: 28px;
+    background: var(--warm-white); border-radius: 14px; border: 1px solid var(--border);
+    transition: all 0.3s;
+  }
+  .process-step:hover { border-color: var(--gold); box-shadow: var(--shadow-gold); }
+  .step-num {
+    width: 50px; height: 50px; border-radius: 50%; flex-shrink: 0;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: white; font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-text h4 { font-family: 'Playfair Display', serif; font-size: 18px; margin-bottom: 6px; }
+  .step-text p { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+
+  /* ========================================
+     PAGE 3 – ABOUT
+  ======================================== */
+  .about-hero-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+    align-items: center; padding: 60px 0;
+  }
+  .about-img-wrap {
+    position: relative;
+  }
+  .about-main-img {
+    width: 100%; border-radius: 20px; box-shadow: var(--shadow); display: block;
+  }
+  .about-accent-img {
+    position: absolute; bottom: -30px; right: -30px;
+    width: 200px; border-radius: 14px;
+    border: 6px solid var(--cream); box-shadow: var(--shadow);
+  }
+  .about-badge {
+    position: absolute; top: -20px; left: -20px;
+    background: var(--gold); color: white;
+    border-radius: 12px; padding: 16px 20px; text-align: center;
+    box-shadow: var(--shadow-gold);
+  }
+  .about-badge .num { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; display: block; }
+  .about-badge .lbl { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  .value-pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--warm-white); border: 1px solid var(--border);
+    border-radius: 30px; padding: 10px 18px; font-size: 14px; color: var(--mocha);
+    margin: 6px; transition: all 0.2s;
+  }
+  .value-pill:hover { border-color: var(--gold); color: var(--gold); }
+  .value-pill i { color: var(--gold); }
+
+  /* Team */
+  .team-card {
+    background: var(--warm-white); border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border); transition: all 0.3s; text-align: center;
+  }
+  .team-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+  .team-img { height: 260px; overflow: hidden; }
+  .team-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .team-card:hover .team-img img { transform: scale(1.05); }
+  .team-info { padding: 22px; }
+  .team-name { font-family: 'Playfair Display', serif; font-size: 20px; margin-bottom: 5px; }
+  .team-role { font-size: 12px; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase; }
+
+  /* Awards */
+  .award-item {
+    display: flex; align-items: center; gap: 18px;
+    padding: 20px 24px; background: var(--warm-white); border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+  .award-icon { font-size: 28px; color: var(--gold); }
+  .award-text h5 { font-family: 'Playfair Display', serif; font-size: 16px; margin-bottom: 3px; }
+  .award-text p { font-size: 13px; color: var(--text-muted); }
+
+  /* ========================================
+     PAGE 4 – CATALOGUE
+  ======================================== */
+  .cat-filter {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 40px;
+  }
+  .filter-btn {
+    padding: 9px 20px; border-radius: 30px; font-size: 13px; font-weight: 500;
+    border: 1.5px solid var(--border); background: white; color: var(--mocha);
+    cursor: pointer; transition: all 0.2s; font-family: 'Jost', sans-serif;
+    letter-spacing: 0.5px;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--gold); color: white; border-color: var(--gold);
+  }
+  .product-card {
+    background: var(--warm-white); border-radius: 14px; overflow: hidden;
+    border: 1px solid var(--border); transition: all 0.3s;
+  }
+  .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+  .product-img { height: 240px; overflow: hidden; position: relative; }
+  .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .product-card:hover .product-img img { transform: scale(1.07); }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--gold); color: white; font-size: 10px;
+    font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 20px;
+  }
+  .product-body { padding: 18px; }
+  .product-cat { font-size: 11px; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+  .product-name { font-family: 'Playfair Display', serif; font-size: 17px; color: var(--charcoal); margin-bottom: 8px; }
+  .product-desc { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .product-price { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--gold-dark); font-weight: 600; }
+  .product-action {
+    background: var(--charcoal); color: white; border: none;
+    padding: 8px 16px; border-radius: 7px; font-size: 12px; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; font-family: 'Jost', sans-serif;
+    letter-spacing: 0.5px;
+  }
+  .product-action:hover { background: var(--gold); }
+
+  /* ========================================
+     PAGE 5 – GALLERY
+  ======================================== */
+  .gallery-grid {
+    columns: 3; column-gap: 16px;
+  }
+  .gallery-item {
+    break-inside: avoid; margin-bottom: 16px;
+    border-radius: 12px; overflow: hidden; cursor: pointer;
+    position: relative; display: block;
+  }
+  .gallery-item img { width: 100%; display: block; transition: transform 0.4s; }
+  .gallery-item:hover img { transform: scale(1.04); }
+  .gallery-item-overlay {
+    position: absolute; inset: 0;
+    background: rgba(26,22,20,0); transition: background 0.3s;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .gallery-item:hover .gallery-item-overlay { background: rgba(26,22,20,0.35); }
+  .gallery-overlay-icon { color: white; font-size: 28px; opacity: 0; transform: scale(0.5); transition: all 0.3s; }
+  .gallery-item:hover .gallery-overlay-icon { opacity: 1; transform: scale(1); }
+
+  /* Lightbox */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 9000;
+    background: rgba(0,0,0,0.92); align-items: center; justify-content: center;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 90vw; max-height: 85vh; border-radius: 10px; box-shadow: 0 30px 80px rgba(0,0,0,0.6); }
+  .lightbox-close {
+    position: absolute; top: 24px; right: 28px; color: white; font-size: 32px;
+    cursor: pointer; opacity: 0.7; transition: opacity 0.2s;
+  }
+  .lightbox-close:hover { opacity: 1; }
+
+  /* ========================================
+     PAGE 6 – CONTACT
+  ======================================== */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: start; }
+
+  .contact-info-box {
+    background: var(--charcoal); border-radius: 20px; padding: 44px 36px; color: white;
+  }
+  .contact-info-box h3 { font-family: 'Playfair Display', serif; font-size: 26px; color: white; margin-bottom: 10px; }
+  .contact-info-box p { color: rgba(212,184,150,0.7); font-size: 15px; line-height: 1.65; margin-bottom: 36px; }
+
+  .cinfo-item {
+    display: flex; gap: 16px; margin-bottom: 24px;
+    padding-bottom: 24px; border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .cinfo-item:last-of-type { border-bottom: none; }
+  .cinfo-icon {
+    width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+    background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.25);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold); font-size: 18px;
+  }
+  .cinfo-text h5 { color: var(--gold); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
+  .cinfo-text p, .cinfo-text a { color: rgba(212,184,150,0.85); font-size: 14px; line-height: 1.6; text-decoration: none; }
+  .cinfo-text a:hover { color: var(--gold); }
+
+  .hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; margin-top: 10px; }
+  .hour-row { display: flex; justify-content: space-between; font-size: 13px; color: rgba(212,184,150,0.75); padding: 5px 0; }
+  .hour-time { color: var(--gold-light); }
+
+  /* Contact form */
+  .contact-form-wrap { background: var(--warm-white); border-radius: 20px; padding: 44px 36px; border: 1px solid var(--border); box-shadow: 0 8px 40px rgba(26,22,20,0.07); }
+  .contact-form-wrap h3 { font-family: 'Playfair Display', serif; font-size: 26px; margin-bottom: 8px; }
+  .contact-form-wrap p { color: var(--text-muted); font-size: 14px; margin-bottom: 28px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 12px; color: var(--mocha); letter-spacing: 1px; text-transform: uppercase; font-weight: 600; margin-bottom: 7px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 13px 16px; border-radius: 9px;
+    border: 1.5px solid var(--border); background: white;
+    font-size: 14px; color: var(--charcoal); font-family: 'Jost', sans-serif;
+    transition: border-color 0.2s; outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-submit { width: 100%; padding: 15px; font-size: 14px; font-weight: 600; letter-spacing: 1px; border-radius: 10px; }
+
+  /* Map */
+  .map-wrap { border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); margin-top: 60px; }
+  .map-wrap iframe { width: 100%; height: 380px; border: none; display: block; }
+
+  /* ========================================
+     PAGE 7 – BLOG / INSPIRATION
+  ======================================== */
+  .blog-card {
+    background: var(--warm-white); border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border); transition: all 0.3s;
+  }
+  .blog-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+  .blog-img { height: 220px; overflow: hidden; }
+  .blog-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .blog-card:hover .blog-img img { transform: scale(1.06); }
+  .blog-body { padding: 24px; }
+  .blog-meta { display: flex; gap: 16px; margin-bottom: 10px; }
+  .blog-meta span { font-size: 11px; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; }
+  .blog-title { font-family: 'Playfair Display', serif; font-size: 19px; margin-bottom: 10px; line-height: 1.35; }
+  .blog-excerpt { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 16px; }
+  .blog-read { font-size: 12px; color: var(--gold); font-weight: 600; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+  .blog-read:hover { gap: 10px; }
+
+  /* ========================================
+     PAGE 8 – TESTIMONIALS
+  ======================================== */
+  .testi-card {
+    background: var(--warm-white); border-radius: 18px; padding: 36px 30px;
+    border: 1px solid var(--border); transition: all 0.3s; position: relative;
+  }
+  .testi-card::before {
+    content: '\201C'; position: absolute; top: 16px; right: 24px;
+    font-family: 'Playfair Display', serif; font-size: 80px; color: var(--sand); line-height: 1;
+  }
+  .testi-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+  .testi-stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; margin-bottom: 16px; }
+  .testi-text { font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; color: var(--mocha); line-height: 1.65; margin-bottom: 22px; }
+  .testi-author { display: flex; align-items: center; gap: 14px; }
+  .testi-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); }
+  .testi-name { font-weight: 600; font-size: 15px; color: var(--charcoal); }
+  .testi-loc { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+  /* CTA Banner */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--charcoal) 0%, var(--brown) 100%);
+    padding: 80px 40px; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1400&q=80') center/cover;
+    opacity: 0.07;
+  }
+  .cta-banner > * { position: relative; z-index: 1; }
+  .cta-banner h2 { font-family: 'Playfair Display', serif; font-size: clamp(28px, 4vw, 48px); color: white; margin-bottom: 14px; }
+  .cta-banner p { color: var(--sand); font-size: 16px; margin-bottom: 32px; max-width: 500px; margin-left: auto; margin-right: auto; }
+  .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+  /* BG accent sections */
+  .bg-cream { background: var(--cream); }
+  .bg-warm { background: var(--warm-white); }
+  .bg-dark { background: var(--charcoal); }
+  .bg-sand { background: var(--sand-light); }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .grid-3 { grid-template-columns: 1fr 1fr; }
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .svc-detail { grid-template-columns: 1fr; }
+    .svc-detail .svc-detail-img img { min-height: 280px; }
+    .about-hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .about-img-wrap { max-width: 500px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .gallery-grid { columns: 2; }
+    .hero-stats { position: static; margin-top: 40px; display: inline-flex; }
+    .hero-content { padding: 80px 40px 40px; }
+    .feat-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .section { padding: 70px 24px; }
+    .section-sm { padding: 50px 24px; }
+    .nav-inner { padding: 0 24px; }
+    .hero-content { padding: 80px 24px 40px; }
+    .grid-2 { grid-template-columns: 1fr; }
+    .grid-3 { grid-template-columns: 1fr; }
+    .grid-4 { grid-template-columns: 1fr 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .gallery-grid { columns: 2; }
+    .hero-btns { flex-direction: column; }
+    .hero-stats { display: none; }
+    .cta-btns { flex-direction: column; align-items: center; }
+  }
+
+  @media (max-width: 480px) {
+    .gallery-grid { columns: 1; }
+    .grid-4 { grid-template-columns: 1fr; }
+    .page-hero { height: 320px; }
+    .page-hero h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="logo" onclick="showPage('home')">
+      <div class="logo-icon"><i class="fas fa-gem"></i></div>
+      <div class="logo-text">
+        <span class="logo-name">Sanjary</span>
+        <span class="logo-tagline">Home Decor</span>
+      </div>
+    </a>
+    <div class="nav-links">
+      <a onclick="showPage('home')" id="nav-home" class="active">Home</a>
+      <a onclick="showPage('services')" id="nav-services">Services</a>
+      <a onclick="showPage('about')" id="nav-about">About</a>
+      <a onclick="showPage('catalogue')" id="nav-catalogue">Catalogue</a>
+      <a onclick="showPage('gallery')" id="nav-gallery">Gallery</a>
+      <a onclick="showPage('blog')" id="nav-blog">Inspiration</a>
+      <a onclick="showPage('testimonials')" id="nav-testimonials">Reviews</a>
+      <a onclick="showPage('contact')" id="nav-contact" class="nav-cta">Contact Us</a>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="showPage('home');toggleMenu()">Home</a>
+  <a onclick="showPage('services');toggleMenu()">Services</a>
+  <a onclick="showPage('about');toggleMenu()">About</a>
+  <a onclick="showPage('catalogue');toggleMenu()">Catalogue</a>
+  <a onclick="showPage('gallery');toggleMenu()">Gallery</a>
+  <a onclick="showPage('blog');toggleMenu()">Inspiration</a>
+  <a onclick="showPage('testimonials');toggleMenu()">Reviews</a>
+  <a onclick="showPage('contact');toggleMenu()">Contact Us</a>
+</div>
+
+<!-- ===== FLOATING BUTTONS ===== -->
+<div class="floating-btns">
+  <a class="float-btn call" href="tel:+917506894969">
+    <i class="fas fa-phone"></i>
+    <span class="float-tooltip">Call Us Now</span>
+  </a>
+  <a class="float-btn whatsapp" href="https://wa.me/917506894969" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+    <span class="float-tooltip">Chat on WhatsApp</span>
+  </a>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close"><i class="fas fa-times"></i></span>
+  <img id="lightboxImg" src="" alt="">
+</div>
+
+<!-- ============================================================
+     PAGE 1 – HOME
+============================================================ -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-tag">Mumbai's Premier Home Decor Studio</div>
+      <h1>Transform Your Space<br>Into <em>Art</em></h1>
+      <p class="hero-desc">Curated furniture, bespoke interior solutions, and décor that tells your unique story. Elevating homes across Mumbai and beyond.</p>
+      <div class="hero-btns">
+        <a class="btn btn-gold" onclick="showPage('catalogue')"><i class="fas fa-book-open"></i> Explore Catalogue</a>
+        <a class="btn btn-outline" style="color:white;border-color:rgba(255,255,255,0.5)" onclick="showPage('contact')"><i class="fas fa-phone"></i> Book Consultation</a>
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box">
+        <span class="stat-num">500+</span>
+        <div class="stat-label">Projects Done</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">12+</span>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num">98%</span>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Collections -->
+  <section class="feat-grid">
+    <div class="feat-item">
+      <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&q=85" alt="Living Room">
+      <div class="feat-overlay">
+        <div class="feat-sub">Collection</div>
+        <div class="feat-title">Living Room</div>
+      </div>
+    </div>
+    <div class="feat-item">
+      <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&q=85" alt="Bedroom">
+      <div class="feat-overlay">
+        <div class="feat-sub">Collection</div>
+        <div class="feat-title">Bedroom</div>
+      </div>
+    </div>
+    <div class="feat-item">
+      <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=85" alt="Dining">
+      <div class="feat-overlay">
+        <div class="feat-sub">Collection</div>
+        <div class="feat-title">Dining & Kitchen</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Overview -->
+  <section class="section bg-cream">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:56px">
+        <div class="tag" style="padding-left:0;text-align:center;display:block">What We Offer</div>
+        <h2 class="section-title" style="margin:0 auto">Crafted With Purpose,<br>Designed With Passion</h2>
+        <div class="divider" style="margin:20px auto"></div>
+        <p class="section-sub" style="margin:0 auto;text-align:center">From concept to completion, we offer comprehensive home décor solutions tailored to your lifestyle and taste.</p>
+      </div>
+      <div class="grid-3">
+        <div class="svc-card">
+          <div class="svc-icon"><i class="fas fa-couch"></i></div>
+          <div class="svc-name">Interior Design</div>
+          <p class="svc-desc">Full-scale interior design services that blend aesthetics with functionality for every room in your home.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon"><i class="fas fa-chair"></i></div>
+          <div class="svc-name">Premium Furniture</div>
+          <p class="svc-desc">Handpicked and custom-built furniture collections that define luxury comfort and timeless style.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon"><i class="fas fa-paint-brush"></i></div>
+          <div class="svc-name">Décor & Accessories</div>
+          <p class="svc-desc">Curated lighting, art, rugs, cushions and accessories that add the perfect finishing touch.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon"><i class="fas fa-drafting-compass"></i></div>
+          <div class="svc-name">Custom Solutions</div>
+          <p class="svc-desc">Bespoke furniture and décor pieces crafted exclusively to your measurements and preferences.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon"><i class="fas fa-home"></i></div>
+          <div class="svc-name">Space Planning</div>
+          <p class="svc-desc">Smart spatial layouts that maximise your space while maintaining an open, flowing feel.</p>
+        </div>
+        <div class="svc-card">
+          <div class="svc-icon"><i class="fas fa-lightbulb"></i></div>
+          <div class="svc-name">Lighting Design</div>
+          <p class="svc-desc">Architectural and ambient lighting solutions that set the perfect mood for every occasion.</p>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:44px">
+        <a class="btn btn-gold" onclick="showPage('services')">View All Services <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section class="section bg-warm">
+    <div class="container">
+      <div class="grid-2" style="align-items:center;gap:70px">
+        <div>
+          <div class="tag">Why Choose Us</div>
+          <h2 class="section-title">Excellence Is Our<br>Only Standard</h2>
+          <div class="divider"></div>
+          <p class="section-sub">At Sanjary Home Decor, we believe your home should be a reflection of your personality. Every project is approached with meticulous care and a deep understanding of your vision.</p>
+          <div style="margin-top:32px;display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;gap:14px;align-items:flex-start">
+              <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;color:white;font-size:14px;flex-shrink:0"><i class="fas fa-check"></i></div>
+              <div><strong style="font-size:15px;color:var(--charcoal)">12+ Years of Expertise</strong><p style="font-size:14px;color:var(--text-muted);margin-top:3px;line-height:1.6">Over a decade transforming homes across Mumbai with unmatched craftsmanship.</p></div>
+            </div>
+            <div style="display:flex;gap:14px;align-items:flex-start">
+              <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;color:white;font-size:14px;flex-shrink:0"><i class="fas fa-check"></i></div>
+              <div><strong style="font-size:15px;color:var(--charcoal)">Personalised Approach</strong><p style="font-size:14px;color:var(--text-muted);margin-top:3px;line-height:1.6">Every design is tailored uniquely — we listen before we create.</p></div>
+            </div>
+            <div style="display:flex;gap:14px;align-items:flex-start">
+              <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;color:white;font-size:14px;flex-shrink:0"><i class="fas fa-check"></i></div>
+              <div><strong style="font-size:15px;color:var(--charcoal)">Premium Quality Materials</strong><p style="font-size:14px;color:var(--text-muted);margin-top:3px;line-height:1.6">We source only the finest materials to ensure longevity and beauty.</p></div>
+            </div>
+            <div style="display:flex;gap:14px;align-items:flex-start">
+              <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;color:white;font-size:14px;flex-shrink:0"><i class="fas fa-check"></i></div>
+              <div><strong style="font-size:15px;color:var(--charcoal)">On-Time Delivery</strong><p style="font-size:14px;color:var(--text-muted);margin-top:3px;line-height:1.6">We respect your time — projects delivered within agreed timelines, always.</p></div>
+            </div>
+          </div>
+          <div style="margin-top:32px">
+            <a class="btn btn-gold" onclick="showPage('about')">Our Story <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+        <div style="position:relative">
+          <img src="https://images.unsplash.com/photo-1567538096621-38d2284b23ff?w=800&q=85" alt="Interior" style="width:100%;border-radius:20px;box-shadow:var(--shadow);display:block">
+          <div style="position:absolute;bottom:-20px;left:-20px;background:var(--gold);color:white;padding:20px 24px;border-radius:14px;box-shadow:var(--shadow-gold)">
+            <div style="font-family:'Playfair Display',serif;font-size:32px;font-weight:700">500+</div>
+            <div style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;opacity:0.85">Happy Clients</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonial Strip -->
+  <div class="test-strip">
+    <div class="test-inner">
+      <div class="test-quote">Sanjary Home Decor completely transformed our apartment in Thane. The attention to detail, the quality of materials, and the professionalism of the team was beyond our expectations.</div>
+      <div class="test-author">⭐⭐⭐⭐⭐ &nbsp;— Priya Sharma, Thane</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-banner">
+    <h2>Ready to Transform Your Home?</h2>
+    <p>Visit our showroom in Mumbra or get in touch on WhatsApp for a free consultation.</p>
+    <div class="cta-btns">
+      <a class="btn btn-gold" href="https://wa.me/917506894969?text=Hello%20Sanjary%20Home%20Decor!%20I'd%20like%20to%20book%20a%20free%20consultation." target="_blank"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+      <a class="btn btn-outline-gold" onclick="showPage('gallery')"><i class="fas fa-images"></i> View Our Work</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-name">Sanjary Home Decor</div>
+        <p style="max-width:300px;font-size:14px;line-height:1.8">Mumbai's trusted destination for premium home décor, furniture, and bespoke interior solutions. Transforming houses into dream homes since 2012.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/917506894969" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li onclick="showPage('home')">Home</li>
+          <li onclick="showPage('services')">Services</li>
+          <li onclick="showPage('about')">About Us</li>
+          <li onclick="showPage('catalogue')">Catalogue</li>
+          <li onclick="showPage('gallery')">Gallery</li>
+          <li onclick="showPage('contact')">Contact</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li>Interior Design</li>
+          <li>Custom Furniture</li>
+          <li>Décor & Accessories</li>
+          <li>Lighting Design</li>
+          <li>Space Planning</li>
+          <li>Home Renovation</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Visit Us</h4>
+        <p style="margin-bottom:14px">Burhani Bldg 'B' Wing, 1st Floor, 27 Jeevan Baug,<br>Opp Railway Station, Mumbra,<br>Thane, Mumbai, Maharashtra 400612</p>
+        <p style="margin-bottom:8px"><i class="fas fa-phone" style="color:var(--gold);margin-right:8px"></i> <a href="tel:+917506894969" style="color:rgba(212,184,150,0.75)">+91 75068 94969</a></p>
+        <p><i class="fab fa-whatsapp" style="color:var(--gold);margin-right:8px"></i> <a href="https://wa.me/917506894969" target="_blank" style="color:rgba(212,184,150,0.75)">WhatsApp Us</a></p>
+        <p style="margin-top:14px;font-size:13px;color:var(--gold)">Open Daily: 10 AM – 11 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Sanjary Home Decor. All Rights Reserved.</p>
+      <p>Crafted with <i class="fas fa-heart" style="color:var(--gold)"></i> in Mumbai</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     PAGE 2 – SERVICES
+============================================================ -->
+<div class="page" id="page-services">
+  <div style="margin-top:80px">
+    <div class="page-hero">
+      <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1618220179428-22790b461013?w=1600&q=85')"></div>
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <div class="breadcrumb"><span onclick="showPage('home')">Home</span><i class="fas fa-chevron-right" style="font-size:10px"></i><span>Services</span></div>
+        <h1>Our Services</h1>
+        <p>Everything you need to create your perfect home</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section bg-cream">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:60px">
+        <div class="tag" style="display:block;padding-left:0">What We Do</div>
+        <h2 class="section-title">Comprehensive Home Decor<br>Solutions</h2>
+        <div class="divider" style="margin:18px auto"></div>
+        <p class="section-sub" style="margin:0 auto;text-align:center">From concept sketches to the final flourish, we handle every detail with elegance and expertise.</p>
+      </div>
+
+      <div class="svc-detail">
+        <div class="svc-detail-img"><img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=900&q=85" alt="Interior Design"></div>
+        <div class="svc-detail-text">
+          <div class="tag">01</div>
+          <h3>Interior Design & Consultation</h3>
+          <div class="divider"></div>
+          <p>Our expert designers work closely with you to understand your vision, lifestyle, and budget. We create detailed mood boards, 3D layouts, and design plans that bring your dream home to life.</p>
+          <ul class="svc-features">
+            <li><i class="fas fa-star"></i> Personalised design consultation</li>
+            <li><i class="fas fa-star"></i> 3D room visualisation & mood boards</li>
+            <li><i class="fas fa-star"></i> Complete project management</li>
+            <li><i class="fas fa-star"></i> Budget-friendly packages available</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="svc-detail reverse">
+        <div class="svc-detail-img"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=900&q=85" alt="Furniture"></div>
+        <div class="svc-detail-text">
+          <div class="tag">02</div>
+          <h3>Premium Furniture Collection</h3>
+          <div class="divider"></div>
+          <p>Browse our extensive range of imported and locally crafted furniture. Whether you prefer contemporary minimalism or classic grandeur, we have pieces that perfectly match your taste.</p>
+          <ul class="svc-features">
+            <li><i class="fas fa-star"></i> Sofas, beds, wardrobes & more</li>
+            <li><i class="fas fa-star"></i> Custom dimensions available</li>
+            <li><i class="fas fa-star"></i> Premium fabric & finish options</li>
+            <li><i class="fas fa-star"></i> Free home delivery & installation</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="svc-detail">
+        <div class="svc-detail-img"><img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?w=900&q=85" alt="Accessories"></div>
+        <div class="svc-detail-text">
+          <div class="tag">03</div>
+          <h3>Décor, Accessories & Lighting</h3>
+          <div class="divider"></div>
+          <p>The finishing touches that elevate a space from ordinary to extraordinary. We source and style art pieces, lighting fixtures, rugs, cushions, plants, and curios that complete your aesthetic.</p>
+          <ul class="svc-features">
+            <li><i class="fas fa-star"></i> Handpicked decorative accessories</li>
+            <li><i class="fas fa-star"></i> Ambient & architectural lighting</li>
+            <li><i class="fas fa-star"></i> Rugs, curtains & soft furnishings</li>
+            <li><i class="fas fa-star"></i> Wall art & mirrors</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="svc-detail reverse">
+        <div class="svc-detail-img"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900&q=85" alt="Custom"></div>
+        <div class="svc-detail-text">
+          <div class="tag">04</div>
+          <h3>Custom & Bespoke Pieces</h3>
+          <div class="divider"></div>
+          <p>When off-the-shelf isn't enough, we craft one-of-a-kind furniture and décor elements built exactly to your specifications — your dimensions, your fabric, your vision.</p>
+          <ul class="svc-features">
+            <li><i class="fas fa-star"></i> Made-to-measure furniture</li>
+            <li><i class="fas fa-star"></i> Choice of 200+ fabric swatches</li>
+            <li><i class="fas fa-star"></i> Skilled master craftsmen</li>
+            <li><i class="fas fa-star"></i> 2–4 week delivery timeline</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section class="section bg-warm">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:50px">
+        <div class="tag" style="display:block;padding-left:0">How It Works</div>
+        <h2 class="section-title">Our Simple 4-Step Process</h2>
+      </div>
+      <div class="grid-2" style="gap:20px">
+        <div class="process-step">
+          <div class="step-num">1</div>
+          <div class="step-text"><h4>Initial Consultation</h4><p>Share your vision with us via WhatsApp or at our showroom. We understand your needs, lifestyle, and budget.</p></div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">2</div>
+          <div class="step-text"><h4>Design Proposal</h4><p>Our designers create a bespoke proposal with 3D visuals, material samples, and a transparent cost breakdown.</p></div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">3</div>
+          <div class="step-text"><h4>Production & Sourcing</h4><p>Once approved, we begin crafting or sourcing your pieces with our network of premium suppliers and artisans.</p></div>
+        </div>
+        <div class="process-step">
+          <div class="step-num">4</div>
+          <div class="step-text"><h4>Delivery & Styling</h4><p>We deliver, install, and style every element — leaving your home looking exactly as imagined, ready to enjoy.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <h2>Let's Design Your Dream Home</h2>
+    <p>Get a free design consultation today — no obligation, just inspiration.</p>
+    <div class="cta-btns">
+      <a class="btn btn-gold" href="https://wa.me/917506894969?text=Hi!%20I%20need%20help%20with%20home%20decor%20services." target="_blank"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+      <a class="btn btn-outline-gold" onclick="showPage('contact')">Contact Us <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo-name">Sanjary Home Decor</div>
+        <p style="max-width:300px;font-size:14px;line-height:1.8">Mumbai's trusted destination for premium home décor, furniture, and bespoke interior solutions.</p>
+        <div class="footer-social">
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://wa.me/917506894969" target="_blank"><i class="fab fa-whatsapp"></i></a>
+          <a href="#"><i class="fab fa-pinterest-p"></i></a>
+        </div>
+      </div>
+      <div><h4>Quick Links</h4><ul><li onclick="showPage('home')">Home</li><li onclick="showPage('services')">Services</li><li onclick="showPage('about')">About</li><li onclick="showPage('catalogue')">Catalogue</li><li onclick="showPage('contact')">Contact</li></ul></div>
+      <div><h4>Services</h4><ul><li>Interior Design</li><li>Custom Furniture</li><li>Décor & Accessories</li><li>Lighting Design</li><li>Space Planning</li></ul></div>
+      <div>
+        <h4>Visit Us</h4>
+        <p style="margin-bottom:14px">Burhani Bldg 'B' Wing, 1st Floor,<br>27 Jeevan Baug, Opp Railway Station,<br>Mumbra, Thane, Mumbai – 400612</p>
+        <p><i class="fas fa-phone" style="color:var(--gold);margin-right:8px"></i><a href="tel:+917506894969" style="color:rgba(212,184,150,0.75)">+91 75068 94969</a></p>
+        <p style="margin-top:10px;color:var(--gold);font-size:13px">Open Daily: 10 AM – 11 PM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Sanjary Home Decor. All Rights Reserved.</p>
+      <p>Crafted with <i class="fas fa-heart" style="color:var(--gold)"></i> in Mumbai</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     PAGE 3 – ABOUT
+============================================================ -->
+<div class="page" id="page-about">
+  <div style="margin-top:80px">
+    <div class="page-hero">
+      <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=1600&q=85')"></div>
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <div class="breadcrumb"><span onclick="showPage('home')">Home</span><i class="fas fa-chevron-right" style="font-size:10px"></i><span>About Us</span></div>
+        <h1>Our Story</h1>
+        <p>Born from a passion for beautiful spaces</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section bg-cream">
+    <div class="container">
+      <div class="about-hero-inner">
+        <div class="about-img-wrap">
+          <img class="about-main-img" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=800&q=85" alt="Sanjary Showroom">
+          <img class="about-accent-img" src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=400&q=85" alt="Decor detail">
+          <div class="about-badge">
+            <span class="num">12+</span>
+            <span class="lbl">Years of Excellence</span>
+          </div>
+        </div>
+        <div>
+          <div class="tag">Our Journey</div>
+          <h2 class="section-title">Redefining Home Décor in Mumbai</h2>
+          <div class="divider"></div>
+          <p style="color:var(--text-muted);line-height:1.8;margin-bottom:18px;font-size:15px">Sanjary Home Decor was born from a simple yet powerful belief — that every home deserves to be beautiful, functional, and uniquely personal.</p>
+          <p style="color:var(--text-muted);line-height:1.8;margin-bottom:18px;font-size:15px">Founded over a decade ago in the heart of Mumbra, we began as a small showroom with big dreams. Today, we are one of Mumbai's most trusted home décor destinations, having transformed over 500 homes across Thane, Mumbai, and beyond.</p>
+          <p style="color:var(--text-muted);line-height:1.8;margin-bottom:32px;font-size:15px">Our philosophy is simple: listen first, design second. We take the time to understand your lifestyle, family, and aspirations before a single piece of furniture is chosen.</p>
+          <div style="flex-wrap:wrap;display:flex">
+            <span class="value-pill"><i class="fas fa-gem"></i> Premium Quality</span>
+            <span class="value-pill"><i class="fas fa-heart"></i> Passion-Driven</span>
+            <span class="value-pill"><i class="fas fa-users"></i> Client-First</span>
+            <span class="value-pill"><i class="fas fa-leaf"></i> Sustainable</span>
+            <span class="value-pill"><i class="fas fa-clock"></i> Timely Delivery</span>
+            <span class="value-pill"><i class="fas fa-star"></i> Excellence</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section-sm bg-warm" style="padding:50px 40px">
+    <div class="container">
+      <div class="grid-4" style="text-align:center">
+        <div style="padding:28px 16px">
+          <div style="font-family:'Playfair Display',serif;font-size:52px;font-weight:700;color:var(--gold);line-height:1">500+</div>
+          <div style="font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mocha);margin-top:8px">Projects Completed</div>
+        </div>
+        <div style="padding:28px 16px">
+          <div style="font-family:'Playfair Display',serif;font-size:52px;font-weight:700;color:var(--gold);line-height:1">12+</div>
+          <div style="font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mocha);margin-top:8px">Years Experience</div>
+        </div>
+        <div style="padding:28px 16px">
+          <div style="font-family:'Playfair Display',serif;font-size:52px;font-weight:700;color:var(--gold);line-height:1">98%</div>
+          <div style="font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mocha);margin-top:8px">Client Satisfaction</div>
+        </div>
+        <div style="padding:28px 16px">
+          <div style="font-family:'Playfair Display',serif;font-size:52px;font-weight:700;color:var(--gold);line-height:1">50+</div>
+          <div style="font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mocha);margin-top:8px">Design Partners</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Values -->
+  <section class="section bg-cream">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:50px">
+        <div class="tag" style="display:block;padding-left:0">Our Values</div>
+        <h2 class="section-title">What We Stand For</h2>
+      </div>
+      <div class="grid-3" style="gap:20px">
+        <div style="background:var(--warm-white);border-radius:18px;padding:36px 28px;border:1px solid var(--border);text-align:center">
+          <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;margin:0 auto 18px;color:white;font-size:26px"><i class="fas fa-gem"></i></div>
+          <h4 style="font-family:'Playfair Display',serif;font-size:20px;margin-bottom:10px">Quality</h4>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.7">We never compromise on material quality or craftsmanship. Every piece that leaves our showroom is built to last.</p>
+        </div>
+        <div style="background:var(--warm-white);border-radius:18px;padding:36px 28px;border:1px solid var(--border);text-align:center">
+          <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;margin:0 auto 18px;color:white;font-size:26px"><i class="fas fa-heart"></i></div>
+          <h4 style="font-family:'Playfair Display',serif;font-size:20px;margin-bottom:10px">Passion</h4>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.7">Interior design isn't just our profession — it's our passion. Every project is poured with creativity, care, and love.</p>
+        </div>
+        <div style="background:var(--warm-white);border-radius:18px;padding:36px 28px;border:1px solid var(--border);text-align:center">
+          <div style="width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-dark));display:flex;align-items:center;justify-content:center;margin:0 auto 18px;color:white;font-size:26px"><i class="fas fa-handshake"></i></div>
+          <h4 style="font-family:'Playfair Display',serif;font-size:20px;margin-bottom:10px">Trust</h4>
+          <p style="font-size:14px;color:var(--text-muted);line-height:1.7">Our relationship with clients extends beyond the project. Transparent pricing, clear timelines, and honest advice — always.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-banner">
+    <h2>Come Visit Our Showroom</h2>
+    <p>Experience our collections firsthand at our Mumbra showroom — we'd love to meet you!</p>
+    <div class="cta-btns">
+      <a class="btn btn-gold" href="https://wa.me/917506894969" target="_blank"><i class="fab fa-whatsapp"></i> Get Directions</a>
+      <a class="btn btn-outline-gold" onclick="showPage('contact')">Contact Us <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-logo-name">Sanjary Home Decor</div><p style="max-width:300px;font-size:14px;line-height:1.8">Transforming houses into dream homes since 2012.</p><div class="footer-social"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="https://wa.me/917506894969" target="_blank"><i class="fab fa-whatsapp"></i></a></div></div>
+      <div><h4>Quick Links</h4><ul><li onclick="showPage('home')">Home</li><li onclick="showPage('services')">Services</li><li onclick="showPage('about')">About</li><li onclick="showPage('catalogue')">Catalogue</li><li onclick="showPage('contact')">Contact</li></ul></div>
+      <div><h4>Services</h4><ul><li>Interior Design</li><li>Custom Furniture</li><li>Décor & Accessories</li><li>Lighting</li><li>Space Planning</li></ul></div>
+      <div><h4>Visit Us</h4><p>Burhani Bldg 'B' Wing, 1st Floor, 27 Jeevan Baug, Opp Railway Station, Mumbra, Thane – 400612</p><p style="margin-top:12px;color:var(--gold);font-size:13px">Open Daily: 10 AM – 11 PM</p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Sanjary Home Decor. All Rights Reserved.</p><p>Made with <i class="fas fa-heart" style="color:var(--gold)"></i> in Mumbai</p></div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     PAGE 4 – CATALOGUE
+============================================================ -->
+<div class="page" id="page-catalogue">
+  <div style="margin-top:80px">
+    <div class="page-hero">
+      <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1600&q=85')"></div>
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <div class="breadcrumb"><span onclick="showPage('home')">Home</span><i class="fas fa-chevron-right" style="font-size:10px"></i><span>Catalogue</span></div>
+        <h1>Our Catalogue</h1>
+        <p>Explore our curated collections</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section bg-cream">
+    <div class="container">
+      <div class="cat-filter" id="catFilter">
+        <button class="filter-btn active" onclick="filterCat('all',this)">All Products</button>
+        <button class="filter-btn" onclick="filterCat('sofa',this)">Sofas & Seating</button>
+        <button class="filter-btn" onclick="filterCat('bedroom',this)">Bedroom</button>
+        <button class="filter-btn" onclick="filterCat('dining',this)">Dining</button>
+        <button class="filter-btn" onclick="filterCat('storage',this)">Storage</button>
+        <button class="filter-btn" onclick="filterCat('decor',this)">Décor</button>
+        <button class="filter-btn" onclick="filterCat('lighting',this)">Lighting</button>
+      </div>
+
+      <div class="grid-4" id="productGrid">
+        <div class="product-card" data-cat="sofa">
+          <div class="product-img"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Velvet Sofa"><div class="product-badge">Bestseller</div></div>
+          <div class="product-body">
+            <div class="product-cat">Sofas & Seating</div>
+            <div class="product-name">Royal Velvet 3-Seater</div>
+            <p class="product-desc">Deep button-tufted velvet sofa with solid wood frame. Available in 8 colour options.</p>
+            <div class="product-footer"><span class="product-price">₹45,000+</span><button class="product-action" onclick="enquireProduct('Royal Velvet 3-Seater')">Enquire</button></div>
+          </div>
+        </div>
+        <div class="product-card" data-cat="bedroom">
+          <div class="product-img"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=600&q=80" alt="Bedroom"></div>
+          <div class="product-body">
+            <div class="product-cat">Bedroom</div>
+            <div class="product-name">Milano King Bed Frame</div>
+            <p class="product-desc">Upholstered headboard with teak legs. Timeless European design for master bedrooms.</p>
+            <div class="product-footer"><span class="product-price">₹38,000+</span><button class="product-action" onclick="enquireProduct('Milano King Bed Frame')">Enquire</button></div>
+          </div>
+        </div>
+        <div class="product-card" data-cat="dining">
+          <div class="product-img"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=600&q=80" alt="Dining Table"><div class="product-badge">New</div></div>
+          <div class="product-body">
+            <div class="product-cat">Dining</div>
+            <div class="product-name">Oval Marble Dining Set</div>
+            <p class="product-desc">Italian marble top with brushed brass base. Includes 6 matching upholstered chairs.</p>
+            <div class="product-footer"><span class="product-price">₹85,000+</span><button class="product-action" onclick="enquireProduct('Oval Marble Dining Set')">Enquire</button></div>
+          </div>
+        </div>
+        <div class="product-card" data-cat="decor">
+          <div class="product-img"><img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=600&q=80" alt="Decor"></div>
+          <div class="product-body">
+            <div class="product-cat">Décor</div>
+            <div class="product-name">Artisan Ceramic Vase Set</div>
+            <p class="product-desc">Hand-thrown ceramic vases in earthy glazes. Set of 3, perfect for console tables or shelves.</p>
+            <div class="product-footer"><span class="product-price">₹4,500+</span><button class="product-action" onclick="enquireProduct('Artisan Ceramic Vase Set')">Enquire</button></div>
+          </div>
+        </div>
+        <div class="product-card" data-cat="sofa">
+          <div class="product-img"><img src="https://images.unsplash.com/photo-1567538096621-38d2284b23ff?w=600&q=80" alt="Armchair"></div>
+          <div class="product-body">
+            <div class="product-cat">Sofas & Seating</div>
+            <div class="product-name">Nordic Accent Armchair</div>
+            <p class="product-desc">Scandi-inspired armchair with boucle fabric and natural oak legs. Perfect reading corner piece.</p>
+            <div class="product-footer"><span class="product-price">₹18,000+</span><button class="product-action" onclick="enquireProduct('Nordic Accent Armchair')">Enquire</button></div>
+          </div>
+        </div>
+        <div class="product-card" data-cat="storage">
+          <div class="product-img"><img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=600&q=80" alt="Wardrobe"></div>
+          <div class="product-body">
+            <div class="product-cat">Storage</div>
+            <div class="product-name">Sliding Mirror Wardrobe</div>
+            <p class="product-desc">Floor-to-ceiling sliding door wardrobe with integrated mirror, shelves and hanging rails.</p>
+            <div class="product-footer"><span class="product-price">₹62,000+</span><button class="product-action" onclick="enquireProduct('Sliding Mirror Wardrobe')">Enquire</button></div>
+          </div>
+        </div>
+        <div class="product-card" data-cat="lighting">
+          <div class="product-img"><img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?w=600&q=80" alt="Lighting"></div>
+          <div class="product-body">
+            <div class="product-cat">Lighting</div>
+            <div class="product-name">Rattan Pendant Light</div>
+            <p class="product-desc">Natural woven rattan pendant with warm Edison bulb. Adds bohemian warmth to any room.</p>
+            <div class="product-footer"><span class="product-price">₹3,200+</span><button class="product-action" onclick="enquireProduct('Rattan Pendant Light')">Enquire</button></div>
+          </div>
+        </div>
+        <div class="product-card" data-cat="bedroom">
+          <div class="product-img"><img src="https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=600&q=80" alt="Dresser"><div class="product-badge">Popular</div></div>
+          <div class="product-body">
+            <div class="product-cat">Bedroom</div>
+            <div class="product-name">Vanity Dresser with Mirror</div>
+            <p class="product-desc">Elegant vanity dresser in matte white with Hollywood-style LED mirror included.</p>
+            <div class="product-footer"><span class="product-price">₹28,000+</span><button class="product-action" onclick="enquireProduct('Vanity Dresser with Mirror')">Enquire</button></div>
+          </div>
+        </div>
+        <div class="product-card" data-cat="decor">
+          <div class="product-img"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=600&q=80" alt="Rug"></div>
+          <div class="product-body">
+            <div class="product-cat">Décor</div>
+            <div class="product-name">Moroccan Wool Area Rug</div>
+            <p class="product-desc">Hand-knotted 100% wool rug in geometric patterns. Available in 6x8 and 8x10 ft sizes.</p>
+            <div class="product-footer"><span class="product-price">₹12,000+</span><button class="product-action" onclick="enquireProduct('Moroccan Wool Area Rug')">Enquire</button></div>
+          </div>
+        </div>
+        <div class="product-card" data-cat="dining">
+          <div class="product-img"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=600&q=80" alt="Bar Cabinet"></div>
+          <div class="product-body">
+            <div class="product-cat">Dining</div>
+            <div class="product-name">Walnut Bar Cabinet</div>
+            <p class="product-desc">Solid walnut bar cabinet with glass holders, wine rack, and velvet-lined interior compartments.</p>
+            <div class="product-footer"><span class="product-price">₹52,000+</span><button class="product-action" onclick="enquireProduct('Walnut Bar Cabinet')">Enquire</button></div>
+          </div>
+        </div>
+        <div class="product-card" data-cat="storage">
+          <div class="product-img"><img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&q=80" alt="Bookshelf"></div>
+          <div class="product-body">
+            <div class="product-cat">Storage</div>
+            <div class="product-name">Industrial Pipe Bookshelf</div>
+            <p class="product-desc">Reclaimed wood shelves with matte black iron pipe brackets. Perfect for study or living room.</p>
+            <div class="product-footer"><span class="product-price">₹15,000+</span><button class="product-action" onclick="enquireProduct('Industrial Pipe Bookshelf')">Enquire</button></div>
+          </div>
+        </div>
+        <div class="product-card" data-cat="lighting">
+          <div class="product-img"><img src="https://images.unsplash.com/photo-1567538096621-38d2284b23ff?w=600&q=80" alt="Floor Lamp"></div>
+          <div class="product-body">
+            <div class="product-cat">Lighting</div>
+            <div class="product-name">Arc Gold Floor Lamp</div>
+            <p class="product-desc">Sleek arc floor lamp with brushed gold finish and white fabric drum shade. Statement piece.</p>
+            <div class="product-footer"><span class="product-price">₹7,500+</span><button class="product-action" onclick="enquireProduct('Arc Gold Floor Lamp')">Enquire</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:50px;padding:40px;background:var(--warm-white);border-radius:16px;border:1px solid var(--border)">
+        <p style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--mocha);margin-bottom:16px;font-style:italic">Don't see what you're looking for? We can source or custom-build it for you.</p>
+        <a class="btn btn-gold" href="https://wa.me/917506894969?text=Hi!%20I'm%20looking%20for%20a%20custom%20piece%20for%20my%20home." target="_blank"><i class="fab fa-whatsapp"></i> Ask Us on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-logo-name">Sanjary Home Decor</div><p style="max-width:300px;font-size:14px;line-height:1.8">Transforming houses into dream homes since 2012.</p><div class="footer-social"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="https://wa.me/917506894969" target="_blank"><i class="fab fa-whatsapp"></i></a></div></div>
+      <div><h4>Quick Links</h4><ul><li onclick="showPage('home')">Home</li><li onclick="showPage('services')">Services</li><li onclick="showPage('about')">About</li><li onclick="showPage('catalogue')">Catalogue</li><li onclick="showPage('contact')">Contact</li></ul></div>
+      <div><h4>Categories</h4><ul><li>Sofas & Seating</li><li>Bedroom</li><li>Dining</li><li>Storage</li><li>Décor & Lighting</li></ul></div>
+      <div><h4>Visit Us</h4><p>Burhani Bldg 'B' Wing, 1st Floor, 27 Jeevan Baug, Opp Railway Station, Mumbra, Thane – 400612</p><p style="margin-top:12px;color:var(--gold);font-size:13px">Open Daily: 10 AM – 11 PM</p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Sanjary Home Decor. All Rights Reserved.</p><p>Made with <i class="fas fa-heart" style="color:var(--gold)"></i> in Mumbai</p></div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     PAGE 5 – GALLERY
+============================================================ -->
+<div class="page" id="page-gallery">
+  <div style="margin-top:80px">
+    <div class="page-hero">
+      <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1600&q=85')"></div>
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <div class="breadcrumb"><span onclick="showPage('home')">Home</span><i class="fas fa-chevron-right" style="font-size:10px"></i><span>Gallery</span></div>
+        <h1>Our Gallery</h1>
+        <p>Real projects, real transformations</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section bg-cream">
+    <div class="container-wide">
+      <div style="text-align:center;margin-bottom:48px">
+        <div class="tag" style="display:block;padding-left:0">Portfolio</div>
+        <h2 class="section-title">Spaces We've Transformed</h2>
+        <p class="section-sub" style="margin:0 auto;text-align:center">Click any image to view in full detail.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1200&q=90')">
+          <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=700&q=85" alt="Gallery 1">
+          <div class="gallery-item-overlay"><i class="fas fa-expand gallery-overlay-icon"></i></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1200&q=90')">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=85" alt="Gallery 2">
+          <div class="gallery-item-overlay"><i class="fas fa-expand gallery-overlay-icon"></i></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=90')">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700&q=85" alt="Gallery 3">
+          <div class="gallery-item-overlay"><i class="fas fa-expand gallery-overlay-icon"></i></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1567538096621-38d2284b23ff?w=1200&q=90')">
+          <img src="https://images.unsplash.com/photo-1567538096621-38d2284b23ff?w=700&q=85" alt="Gallery 4">
+          <div class="gallery-item-overlay"><i class="fas fa-expand gallery-overlay-icon"></i></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200&q=90')">
+          <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=700&q=85" alt="Gallery 5">
+          <div class="gallery-item-overlay"><i class="fas fa-expand gallery-overlay-icon"></i></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1618220179428-22790b461013?w=1200&q=90')">
+          <img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=700&q=85" alt="Gallery 6">
+          <div class="gallery-item-overlay"><i class="fas fa-expand gallery-overlay-icon"></i></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1200&q=90')">
+          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=700&q=85" alt="Gallery 7">
+          <div class="gallery-item-overlay"><i class="fas fa-expand gallery-overlay-icon"></i></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1507089947368-19c1da9775ae?w=1200&q=90')">
+          <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?w=700&q=85" alt="Gallery 8">
+          <div class="gallery-item-overlay"><i class="fas fa-expand gallery-overlay-icon"></i></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1200&q=90')">
+          <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=700&q=85" alt="Gallery 9">
+          <div class="gallery-item-overlay"><i class="fas fa-expand gallery-overlay-icon"></i></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=1200&q=90')">
+          <img src="https://images.unsplash.com/photo-1484101403633-562f891dc89a?w=700&q=85" alt="Gallery 10">
+          <div class="gallery-item-overlay"><i class="fas fa-expand gallery-overlay-icon"></i></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1600210492493-0946911123ea?w=1200&q=90')">
+          <img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=700&q=85" alt="Gallery 11">
+          <div class="gallery-item-overlay"><i class="fas fa-expand gallery-overlay-icon"></i></div>
+        </div>
+        <div class="gallery-item" onclick="openLightbox('https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=1200&q=90')">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700&q=85" alt="Gallery 12">
+          <div class="gallery-item-overlay"><i class="fas fa-expand gallery-overlay-icon"></i></div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:50px">
+        <p style="color:var(--text-muted);margin-bottom:20px;font-size:15px">Love what you see? Let's create something beautiful for your home too.</p>
+        <a class="btn btn-gold" onclick="showPage('contact')">Start Your Project <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-logo-name">Sanjary Home Decor</div><p style="max-width:300px;font-size:14px;line-height:1.8">Transforming houses into dream homes since 2012.</p><div class="footer-social"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="https://wa.me/917506894969" target="_blank"><i class="fab fa-whatsapp"></i></a></div></div>
+      <div><h4>Quick Links</h4><ul><li onclick="showPage('home')">Home</li><li onclick="showPage('services')">Services</li><li onclick="showPage('gallery')">Gallery</li><li onclick="showPage('catalogue')">Catalogue</li><li onclick="showPage('contact')">Contact</li></ul></div>
+      <div><h4>Services</h4><ul><li>Interior Design</li><li>Custom Furniture</li><li>Décor & Accessories</li><li>Lighting</li></ul></div>
+      <div><h4>Visit Us</h4><p>Burhani Bldg 'B' Wing, 1st Floor, 27 Jeevan Baug, Opp Railway Station, Mumbra, Thane – 400612</p><p style="margin-top:12px;color:var(--gold);font-size:13px">Open Daily: 10 AM – 11 PM</p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Sanjary Home Decor. All Rights Reserved.</p><p>Made with <i class="fas fa-heart" style="color:var(--gold)"></i> in Mumbai</p></div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     PAGE 6 – CONTACT
+============================================================ -->
+<div class="page" id="page-contact">
+  <div style="margin-top:80px">
+    <div class="page-hero">
+      <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1600&q=85')"></div>
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <div class="breadcrumb"><span onclick="showPage('home')">Home</span><i class="fas fa-chevron-right" style="font-size:10px"></i><span>Contact Us</span></div>
+        <h1>Get In Touch</h1>
+        <p>We'd love to hear from you</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section bg-cream">
+    <div class="container">
+      <div class="contact-grid">
+        <!-- Info -->
+        <div class="contact-info-box">
+          <h3>Visit or Contact Us</h3>
+          <p>We're open 7 days a week. Stop by our showroom or reach out anytime on WhatsApp.</p>
+
+          <div class="cinfo-item">
+            <div class="cinfo-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="cinfo-text">
+              <h5>Showroom Address</h5>
+              <p>Burhani Bldg 'B' Wing, 1st Floor,<br>27 Jeevan Baug, Opp Railway Station,<br>Mumbra, Thane, Mumbai,<br>Maharashtra 400612</p>
+            </div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-icon"><i class="fas fa-phone"></i></div>
+            <div class="cinfo-text">
+              <h5>Call / WhatsApp</h5>
+              <a href="tel:+917506894969">+91 75068 94969</a>
+            </div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-icon"><i class="fab fa-whatsapp"></i></div>
+            <div class="cinfo-text">
+              <h5>WhatsApp</h5>
+              <a href="https://wa.me/917506894969" target="_blank">Chat with us on WhatsApp</a>
+            </div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-icon"><i class="fas fa-clock"></i></div>
+            <div class="cinfo-text">
+              <h5>Opening Hours</h5>
+              <div class="hours-grid">
+                <div class="hour-row"><span>Monday</span><span class="hour-time">10 AM – 11 PM</span></div>
+                <div class="hour-row"><span>Tuesday</span><span class="hour-time">10 AM – 11 PM</span></div>
+                <div class="hour-row"><span>Wednesday</span><span class="hour-time">10 AM – 11 PM</span></div>
+                <div class="hour-row"><span>Thursday</span><span class="hour-time">10 AM – 11 PM</span></div>
+                <div class="hour-row"><span>Friday</span><span class="hour-time">10 AM – 11 PM</span></div>
+                <div class="hour-row"><span>Saturday</span><span class="hour-time">10 AM – 11 PM</span></div>
+                <div class="hour-row"><span>Sunday</span><span class="hour-time">10 AM – 11 PM</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap">
+            <a href="https://wa.me/917506894969" target="_blank" class="btn btn-gold" style="flex:1;justify-content:center"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            <a href="tel:+917506894969" class="btn" style="background:rgba(201,168,76,0.15);border:1px solid var(--border);color:var(--gold);flex:1;justify-content:center"><i class="fas fa-phone"></i> Call Now</a>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="contact-form-wrap">
+          <h3>Send Us a Message</h3>
+          <p>Fill in the form below and we'll get back to you on WhatsApp within a few hours.</p>
+          <div>
+            <div class="form-row">
+              <div class="form-group"><label>Your Name</label><input type="text" id="cName" placeholder="e.g. Rahul Sharma"></div>
+              <div class="form-group"><label>Phone Number</label><input type="tel" id="cPhone" placeholder="+91 98765 43210"></div>
+            </div>
+            <div class="form-group"><label>Email Address</label><input type="email" id="cEmail" placeholder="your@email.com"></div>
+            <div class="form-group">
+              <label>Service Interested In</label>
+              <select id="cService">
+                <option value="">Select a service...</option>
+                <option>Interior Design & Consultation</option>
+                <option>Premium Furniture</option>
+                <option>Décor & Accessories</option>
+                <option>Custom / Bespoke Piece</option>
+                <option>Lighting Design</option>
+                <option>Space Planning</option>
+                <option>Other / General Enquiry</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Your Message</label><textarea id="cMessage" placeholder="Tell us about your project, room size, budget range, or any specific requirements..."></textarea></div>
+            <button class="btn btn-gold form-submit" onclick="submitContactForm()"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3764.234567890!2d73.0100!3d19.1800!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7bf1234567890%3A0xabcdef1234567890!2sMumbra%2C%20Thane%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-logo-name">Sanjary Home Decor</div><p style="max-width:300px;font-size:14px;line-height:1.8">Transforming houses into dream homes since 2012.</p><div class="footer-social"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="https://wa.me/917506894969" target="_blank"><i class="fab fa-whatsapp"></i></a></div></div>
+      <div><h4>Quick Links</h4><ul><li onclick="showPage('home')">Home</li><li onclick="showPage('services')">Services</li><li onclick="showPage('about')">About</li><li onclick="showPage('catalogue')">Catalogue</li><li onclick="showPage('gallery')">Gallery</li></ul></div>
+      <div><h4>Services</h4><ul><li>Interior Design</li><li>Custom Furniture</li><li>Décor & Accessories</li><li>Lighting</li><li>Space Planning</li></ul></div>
+      <div><h4>Visit Us</h4><p>Burhani Bldg 'B' Wing, 1st Floor, 27 Jeevan Baug, Opp Railway Station, Mumbra, Thane – 400612</p><p style="margin-top:12px"><a href="tel:+917506894969" style="color:rgba(212,184,150,0.75)">+91 75068 94969</a></p><p style="margin-top:6px;color:var(--gold);font-size:13px">Open Daily: 10 AM – 11 PM</p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Sanjary Home Decor. All Rights Reserved.</p><p>Made with <i class="fas fa-heart" style="color:var(--gold)"></i> in Mumbai</p></div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     PAGE 7 – BLOG / INSPIRATION
+============================================================ -->
+<div class="page" id="page-blog">
+  <div style="margin-top:80px">
+    <div class="page-hero">
+      <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1507089947368-19c1da9775ae?w=1600&q=85')"></div>
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <div class="breadcrumb"><span onclick="showPage('home')">Home</span><i class="fas fa-chevron-right" style="font-size:10px"></i><span>Inspiration</span></div>
+        <h1>Design Inspiration</h1>
+        <p>Tips, trends and ideas for your home</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section bg-cream">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:56px">
+        <div class="tag" style="display:block;padding-left:0">Our Blog</div>
+        <h2 class="section-title">Decor Trends & Ideas</h2>
+        <p class="section-sub" style="margin:0 auto;text-align:center">Get inspired with our curated design tips, trend reports, and transformation stories.</p>
+      </div>
+
+      <div class="grid-3">
+        <div class="blog-card">
+          <div class="blog-img"><img src="https://images.unsplash.com/photo-1600210492493-0946911123ea?w=700&q=85" alt="Blog 1"></div>
+          <div class="blog-body">
+            <div class="blog-meta"><span>Interior Design</span><span>Dec 2024</span></div>
+            <div class="blog-title">10 Ways to Make Your Living Room Feel Larger</div>
+            <p class="blog-excerpt">Small spaces don't have to feel cramped. Discover professional tricks — from mirrors to light colours — that open up any room.</p>
+            <div class="blog-read">Read More <i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img"><img src="https://images.unsplash.com/photo-1618220179428-22790b461013?w=700&q=85" alt="Blog 2"></div>
+          <div class="blog-body">
+            <div class="blog-meta"><span>Colour Trends</span><span>Nov 2024</span></div>
+            <div class="blog-title">2025's Hottest Colour Palettes for Indian Homes</div>
+            <p class="blog-excerpt">From terracotta to sage green — we break down the colours dominating interior design in 2025 and how to use them in Mumbai apartments.</p>
+            <div class="blog-read">Read More <i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img"><img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?w=700&q=85" alt="Blog 3"></div>
+          <div class="blog-body">
+            <div class="blog-meta"><span>Minimalism</span><span>Oct 2024</span></div>
+            <div class="blog-title">The Art of Minimalist Décor Without Looking Bare</div>
+            <p class="blog-excerpt">Minimalism isn't about removing everything — it's about choosing the right things. Learn the philosophy behind less-is-more interiors.</p>
+            <div class="blog-read">Read More <i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img"><img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700&q=85" alt="Blog 4"></div>
+          <div class="blog-body">
+            <div class="blog-meta"><span>Bedroom Design</span><span>Oct 2024</span></div>
+            <div class="blog-title">Creating a Hotel-Like Bedroom on a Budget</div>
+            <p class="blog-excerpt">You don't need to spend lakhs to feel like you're staying in a 5-star hotel every night. These smart tips will transform your bedroom.</p>
+            <div class="blog-read">Read More <i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img"><img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=700&q=85" alt="Blog 5"></div>
+          <div class="blog-body">
+            <div class="blog-meta"><span>Dining Room</span><span>Sep 2024</span></div>
+            <div class="blog-title">How to Style Your Dining Space for Every Occasion</div>
+            <p class="blog-excerpt">From everyday family meals to festive gatherings — learn how to dress your dining room for any occasion with smart styling choices.</p>
+            <div class="blog-read">Read More <i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-img"><img src="https://images.unsplash.com/photo-1567538096621-38d2284b23ff?w=700&q=85" alt="Blog 6"></div>
+          <div class="blog-body">
+            <div class="blog-meta"><span>Lighting</span><span>Sep 2024</span></div>
+            <div class="blog-title">Why Lighting Is the Most Underrated Element in Décor</div>
+            <p class="blog-excerpt">Change the lighting, change the entire mood. Discover layered lighting techniques that instantly transform any space from flat to fabulous.</p>
+            <div class="blog-read">Read More <i class="fas fa-arrow-right"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section style="background:var(--warm-white);padding:70px 40px;text-align:center;border-top:1px solid var(--border)">
+    <div class="container" style="max-width:560px">
+      <div class="tag" style="display:block;padding-left:0">Stay Inspired</div>
+      <h2 class="section-title" style="font-size:32px">Get Décor Inspiration<br>in Your WhatsApp</h2>
+      <p style="color:var(--text-muted);margin-bottom:28px">Join our WhatsApp channel for weekly design tips, exclusive offers, and first looks at new arrivals.</p>
+      <a class="btn btn-gold" href="https://wa.me/917506894969?text=Hi!%20I'd%20like%20to%20join%20your%20WhatsApp%20channel%20for%20decor%20inspiration." target="_blank" style="margin:0 auto"><i class="fab fa-whatsapp"></i> Join Our WhatsApp Channel</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-logo-name">Sanjary Home Decor</div><p style="max-width:300px;font-size:14px;line-height:1.8">Transforming houses into dream homes since 2012.</p><div class="footer-social"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="https://wa.me/917506894969" target="_blank"><i class="fab fa-whatsapp"></i></a></div></div>
+      <div><h4>Quick Links</h4><ul><li onclick="showPage('home')">Home</li><li onclick="showPage('services')">Services</li><li onclick="showPage('about')">About</li><li onclick="showPage('catalogue')">Catalogue</li><li onclick="showPage('contact')">Contact</li></ul></div>
+      <div><h4>Blog Topics</h4><ul><li>Interior Design</li><li>Colour Trends</li><li>Minimalism</li><li>Bedroom Design</li><li>Lighting Tips</li></ul></div>
+      <div><h4>Visit Us</h4><p>Burhani Bldg 'B' Wing, 1st Floor, 27 Jeevan Baug, Opp Railway Station, Mumbra, Thane – 400612</p><p style="margin-top:12px;color:var(--gold);font-size:13px">Open Daily: 10 AM – 11 PM</p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Sanjary Home Decor. All Rights Reserved.</p><p>Made with <i class="fas fa-heart" style="color:var(--gold)"></i> in Mumbai</p></div>
+  </footer>
+</div>
+
+<!-- ============================================================
+     PAGE 8 – TESTIMONIALS
+============================================================ -->
+<div class="page" id="page-testimonials">
+  <div style="margin-top:80px">
+    <div class="page-hero">
+      <div class="page-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1600&q=85')"></div>
+      <div class="page-hero-overlay"></div>
+      <div class="page-hero-content">
+        <div class="breadcrumb"><span onclick="showPage('home')">Home</span><i class="fas fa-chevron-right" style="font-size:10px"></i><span>Reviews</span></div>
+        <h1>Client Reviews</h1>
+        <p>What our happy clients say about us</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats -->
+  <section style="background:var(--charcoal);padding:48px 40px">
+    <div class="container">
+      <div class="grid-4" style="text-align:center">
+        <div><div style="font-size:40px;color:var(--gold);font-family:'Playfair Display',serif;font-weight:700">4.9 ★</div><div style="color:var(--sand);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-top:6px">Overall Rating</div></div>
+        <div><div style="font-size:40px;color:var(--gold);font-family:'Playfair Display',serif;font-weight:700">500+</div><div style="color:var(--sand);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-top:6px">Happy Clients</div></div>
+        <div><div style="font-size:40px;color:var(--gold);font-family:'Playfair Display',serif;font-weight:700">98%</div><div style="color:var(--sand);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-top:6px">Would Recommend</div></div>
+        <div><div style="font-size:40px;color:var(--gold);font-family:'Playfair Display',serif;font-weight:700">12+</div><div style="color:var(--sand);font-size:13px;letter-spacing:1.5px;text-transform:uppercase;margin-top:6px">Years Trusted</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-cream">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:56px">
+        <div class="tag" style="display:block;padding-left:0">Testimonials</div>
+        <h2 class="section-title">Words From Our Clients</h2>
+        <p class="section-sub" style="margin:0 auto;text-align:center">Real stories from real homeowners who trusted Sanjary with their most important space.</p>
+      </div>
+      <div class="grid-3">
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Sanjary transformed our 2BHK in Thane from a bland flat into a stunning home. The quality of furniture is exceptional and the design team really listened to our requirements.</p>
+          <div class="testi-author"><img class="testi-avatar" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&q=80" alt="Priya"><div><div class="testi-name">Priya Sharma</div><div class="testi-loc">Thane, Maharashtra</div></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Absolutely professional team. They completed our entire home décor project on time and within budget. The custom sofa they built for us is the highlight of our living room!</p>
+          <div class="testi-author"><img class="testi-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Arjun"><div><div class="testi-name">Arjun Patel</div><div class="testi-loc">Mumbra, Thane</div></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">We visited many showrooms before choosing Sanjary and we made the right decision. Their collection is vast, the quality is amazing, and the service is top-notch. Highly recommended!</p>
+          <div class="testi-author"><img class="testi-avatar" src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?w=100&q=80" alt="Fatima"><div><div class="testi-name">Fatima Khan</div><div class="testi-loc">Mumbai, Maharashtra</div></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">The bedroom set I ordered was delivered and installed perfectly. The craftsmanship is outstanding — our friends keep asking where we got it from. Sanjary is now our go-to for everything home related.</p>
+          <div class="testi-author"><img class="testi-avatar" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=100&q=80" alt="Rajesh"><div><div class="testi-name">Rajesh Verma</div><div class="testi-loc">Kalyan, Maharashtra</div></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Got my whole living room redone — sofa, coffee table, curtains, lighting, and wall art. The team had amazing vision and made suggestions I never even thought of. Couldn't be happier!</p>
+          <div class="testi-author"><img class="testi-avatar" src="https://images.unsplash.com/photo-1494790108755-2616b612b734?w=100&q=80" alt="Nisha"><div><div class="testi-name">Nisha Desai</div><div class="testi-loc">Navi Mumbai</div></div></div>
+        </div>
+        <div class="testi-card">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Best home decor shop in the Thane-Mumbai area, hands down. The prices are fair, the quality is excellent, and they stand behind their products. Already planning to come back for my second bedroom.</p>
+          <div class="testi-author"><img class="testi-avatar" src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&q=80" alt="Amir"><div><div class="testi-name">Amir Shaikh</div><div class="testi-loc">Mumbra, Thane</div></div></div>
+        </div>
+      </div>
+
+      <div style="text-align:center;margin-top:60px;padding:44px;background:var(--warm-white);border-radius:20px;border:1px solid var(--border)">
+        <h3 style="font-family:'Playfair Display',serif;font-size:26px;margin-bottom:10px">Ready to Join Our Happy Clients?</h3>
+        <p style="color:var(--text-muted);margin-bottom:24px">Book a free consultation and let's start creating your dream space today.</p>
+        <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap">
+          <a class="btn btn-gold" href="https://wa.me/917506894969?text=Hi!%20I'd%20like%20to%20book%20a%20free%20consultation%20for%20my%20home." target="_blank"><i class="fab fa-whatsapp"></i> Book Free Consultation</a>
+          <a class="btn btn-outline" onclick="showPage('gallery')"><i class="fas fa-images"></i> View Our Work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div><div class="footer-logo-name">Sanjary Home Decor</div><p style="max-width:300px;font-size:14px;line-height:1.8">Transforming houses into dream homes since 2012.</p><div class="footer-social"><a href="#"><i class="fab fa-instagram"></i></a><a href="#"><i class="fab fa-facebook-f"></i></a><a href="https://wa.me/917506894969" target="_blank"><i class="fab fa-whatsapp"></i></a></div></div>
+      <div><h4>Quick Links</h4><ul><li onclick="showPage('home')">Home</li><li onclick="showPage('services')">Services</li><li onclick="showPage('about')">About</li><li onclick="showPage('catalogue')">Catalogue</li><li onclick="showPage('contact')">Contact</li></ul></div>
+      <div><h4>Services</h4><ul><li>Interior Design</li><li>Custom Furniture</li><li>Décor & Accessories</li><li>Lighting</li><li>Space Planning</li></ul></div>
+      <div><h4>Visit Us</h4><p>Burhani Bldg 'B' Wing, 1st Floor, 27 Jeevan Baug, Opp Railway Station, Mumbra, Thane – 400612</p><p style="margin-top:12px;color:var(--gold);font-size:13px">Open Daily: 10 AM – 11 PM</p></div>
+    </div>
+    <div class="footer-bottom"><p>© 2024 Sanjary Home Decor. All Rights Reserved.</p><p>Made with <i class="fas fa-heart" style="color:var(--gold)"></i> in Mumbai</p></div>
+  </footer>
+</div>
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  // Page navigation
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page-' + id).classList.add('active');
+    document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+    const navEl = document.getElementById('nav-' + id);
+    if (navEl) navEl.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Hamburger
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Catalogue filter
+  function filterCat(cat, btn) {
+    document.querySelectorAll('#catFilter .filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('#productGrid .product-card').forEach(card => {
+      card.style.display = (cat === 'all' || card.dataset.cat === cat) ? 'block' : 'none';
+    });
+  }
+
+  // Product enquiry → WhatsApp
+  function enquireProduct(name) {
+    const msg = `Hi! I'm interested in the *${name}* from Sanjary Home Decor. Could you please share more details and pricing?`;
+    window.open('https://wa.me/917506894969?text=' + encodeURIComponent(msg), '_blank');
+  }
+
+  // Contact form → WhatsApp
+  function submitContactForm() {
+    const name = document.getElementById('cName').value.trim();
+    const phone = document.getElementById('cPhone').value.trim();
+    const email = document.getElementById('cEmail').value.trim();
+    const service = document.getElementById('cService').value;
+    const message = document.getElementById('cMessage').value.trim();
+    if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+    const msg = `Hello Sanjary Home Decor! 🏠\n\n*Name:* ${name}\n*Phone:* ${phone}\n*Email:* ${email || 'N/A'}\n*Service:* ${service || 'General Enquiry'}\n*Message:* ${message || 'N/A'}`;
+    window.open('https://wa.me/917506894969?text=' + encodeURIComponent(msg), '_blank');
+  }
+
+  // Gallery lightbox
+  function openLightbox(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+</script>
+</body>
+</html>
